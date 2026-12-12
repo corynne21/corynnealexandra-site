@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corynne Alexandra</title>
+<meta name="claude:search" content="A one-page personal website for an entrepreneur, author and technology strategist. Visitors read a short introduction, see three ways to work together, explore two ventures and get in touch. Black and white portrait, deep plum bands, serif headlines.">
+<meta name="description" content="Corynne Alexandra: entrepreneur, author and technology strategist. AI and business systems, OF COURSE in the Workplace, and personal guidance.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#141014);--ink:light-dark(#1d171c,#f1eaee);--soft:light-dark(#5b5058,#c4b8bf);
+--plum:#3b1f37;--plum-ink:#f6eef2;--blush:light-dark(#f4e7ec,#24191f);--accent:#e2543f;--line:light-dark(#e6d9df,#3a2c34)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(40px,6vw,64px)}h2{font-size:clamp(32px,4.4vw,48px)}h3{font-size:28px}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+nav{position:sticky;top:0;z-index:5;background:var(--plum);color:var(--plum-ink)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding-block:14px}
+nav .name{font-family:"DM Serif Display",Georgia,serif;font-size:22px;text-decoration:none}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;list-style:none;margin:0;padding:0;font-size:15px}
+nav ul a{text-decoration:none;opacity:.85}nav ul a:hover,nav ul a:focus-visible{opacity:1;text-decoration:underline}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:12px 22px;border-radius:999px;background:var(--accent);color:#fff;font-weight:600;text-decoration:none;font-size:16px}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn:hover{filter:brightness(1.08)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.hero{background:var(--plum);color:var(--plum-ink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);align-items:center;padding-block:clamp(40px,7vw,88px)}
+.hero .lead{font-family:"DM Serif Display",Georgia,serif;font-size:clamp(22px,2.6vw,30px);line-height:1.25;color:#fff;margin-bottom:.8em}
+.hero p{color:#e8dbe2}
+.hero .tag{font-size:15px;letter-spacing:.01em;color:#f2b9ad;margin-bottom:1.2em}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:1.6em}
+.photo{position:relative}
+.photo img{width:100%;height:auto;display:block;border-radius:220px 220px 16px 16px;aspect-ratio:3/4;object-fit:cover;object-position:50% 20%}
+.photo::after{content:"";position:absolute;inset:auto -14px -14px auto;width:42%;aspect-ratio:1;border-radius:50%;border:2px solid var(--accent);z-index:-0;pointer-events:none}
+section{padding-block:clamp(56px,8vw,104px)}
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px)}
+.pull{font-family:"DM Serif Display",Georgia,serif;font-size:clamp(26px,3vw,36px);line-height:1.2;color:var(--accent);margin:0}
+.band{background:var(--blush)}
+.offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:32px}
+.offer{background:var(--bg);border-radius:18px;padding:28px;display:flex;flex-direction:column;border:1px solid var(--line)}
+.offer .promise{font-weight:600;font-size:18px;line-height:1.4}
+.offer ul{margin:0 0 1em;padding-left:1.1em}.offer li{margin-bottom:.3em}
+.offer .btn{margin-top:auto;align-self:flex-start}
+.ventures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:32px}
+.venture{border-top:3px solid var(--plum);padding-top:20px}
+:root[data-theme=dark] .venture{border-color:var(--accent)}
+.venture em{display:block;font-family:"DM Serif Display",Georgia,serif;font-style:italic;font-size:22px;line-height:1.3;margin-bottom:.6em;color:var(--soft)}
+.venture a.more{font-weight:600;color:var(--accent);text-decoration:none}
+.venture a.more:hover{text-decoration:underline}
+.beliefs{background:var(--plum);color:var(--plum-ink)}
+.beliefs ul{list-style:none;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 32px}
+.beliefs li{font-family:"DM Serif Display",Georgia,serif;font-size:clamp(21px,2.2vw,26px);line-height:1.25;border-left:2px solid var(--accent);padding-left:16px}
+.contact{text-align:center}
+.contact p{margin-inline:auto}
+.contact .mail{font-family:"DM Serif Display",Georgia,serif;font-size:clamp(26px,4vw,40px);color:var(--accent);text-decoration:none;overflow-wrap:anywhere}
+.contact .mail:hover{text-decoration:underline}
+footer{background:var(--plum);color:#d9c9d1;font-size:14px}
+footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+@media(max-width:860px){
+.hero .wrap,.about{grid-template-columns:minmax(0,1fr)}
+.photo{max-width:380px}
+.offers,.beliefs ul{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:640px){.ventures{grid-template-columns:minmax(0,1fr)}nav ul{font-size:14px}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="name" href="#top">Corynne Alexandra</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">Work with me</a></li>
+      <li><a href="#building">What I'm building</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="tag">Strategic thinker. Creative problem solver. Perpetually curious.</p>
+      <h1>Hi, I'm Corynne.</h1>
+      <p class="lead">I see possibilities in the places people tend to overlook.</p>
+      <p>Sometimes that looks like building AI systems that give business owners their time back. Sometimes it's connecting the dots between an idea and an entirely new business. And sometimes it's helping someone recognize how one seemingly insignificant moment can change the trajectory of their life.</p>
+      <p>I've always been curious about how things work, why we do what we do, and what might happen if we approached things a little differently. That curiosity has become the foundation of everything I create.</p>
+      <div class="ctas">
+        <a class="btn" href="#work">Work with me</a>
+        <a class="btn ghost" href="#building">Explore my work</a>
+        <a class="btn ghost" href="#contact">Say hello</a>
+      </div>
+    </div>
+    <div class="photo"><img src="corynne.jpg" alt="Black and white portrait of Corynne Alexandra smiling, seated at a table" width="900" height="1200"></div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap about">
+    <div>
+      <h2>A little about me</h2>
+      <p class="pull">You can be deeply intuitive and incredibly analytical.</p>
+    </div>
+    <div>
+      <p>I'm an entrepreneur, author, intuitive coach, and technology strategist with more than two decades of experience in the beauty and service industries.</p>
+      <p>I've worked behind the chair, built businesses from the ground up, led teams, managed operations, developed brands, and navigated more than a few unexpected chapters along the way.</p>
+      <p>I know what it feels like to be the person holding everything together. The one with a hundred ideas, seventeen tabs open, and an entire business running inside their head. I've been her.</p>
+      <p>It's part of what led me to explore AI, automation, and the possibilities of building systems that support the way people actually think and work.</p>
+      <p>Today, I'm the Chief Technology Officer at FY Spirits, where I also built our weddings and celebrations division from the ground up. I'm the author of <a href="https://www.amazon.com/dp/B0HF627LGH"><em>OF COURSE: the micro moments that ripple reality</em></a>, and the founder of living of course.</p>
+      <p>Somewhere between business, technology, intuition, and human behavior is where you'll usually find me. I love figuring things out. I love connecting seemingly unrelated ideas. And I especially love that moment when something clicks and someone realizes just how much is possible.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <h2>Work with me</h2>
+    <div class="offers">
+      <article class="offer">
+        <h3>AI &amp; Business Systems</h3>
+        <p class="promise">Your business shouldn't depend on you remembering everything.</p>
+        <p>I help entrepreneurs and small businesses identify where time, energy, and opportunities are getting lost, then design AI-powered systems around the way they already operate. That might include:</p>
+        <ul>
+          <li>Custom AI assistants and business knowledge bases</li>
+          <li>Workflow automation and operational systems</li>
+          <li>Meeting summaries, task management, and follow-through</li>
+          <li>Email, document, and administrative organization</li>
+          <li>SOP development and intelligent documentation</li>
+          <li>Technology integration and digital infrastructure</li>
+        </ul>
+        <p>We start with what you already have, understand what's working, and build from there. The goal is to give you more room to think, create, lead, and live.</p>
+        <a class="btn" href="mailto:hello@corynnealexandra.com?subject=Let's%20talk%20about%20my%20business">Let's talk about your business</a>
+      </article>
+      <article class="offer">
+        <h3>OF COURSE in the Workplace</h3>
+        <p class="promise">AI becomes far more useful when you understand where it fits into your everyday life.</p>
+        <p>Through personalized workshops and hands-on training, I help individuals and teams discover practical ways to incorporate AI into their existing workflows.</p>
+        <p>Using the principles behind OF COURSE, we explore the small, everyday moments where a different approach can create a meaningful ripple across an entire organization.</p>
+        <p>Real work. Real examples. Tools your team can confidently use long after our session ends.</p>
+        <a class="btn" href="mailto:hello@corynnealexandra.com?subject=Team%20training">Explore team training</a>
+      </article>
+      <article class="offer">
+        <h3>Personal Guidance</h3>
+        <p class="promise">For the moments when you know there's more, but you can't quite see what's next.</p>
+        <p>Maybe you've done the work. Read the books. Listened to the podcasts. Made the vision boards. And somehow, you still find yourself wondering why things haven't shifted. I've been there, too.</p>
+        <p>Through intuitive guidance, thoughtful conversation, and the principles of OF COURSE, we'll explore the patterns, perspectives, and micro moments shaping your current reality, and reconnect with what feels true to you.</p>
+        <p>You're not broken. You're between ripples.</p>
+        <a class="btn" href="https://cal.com/livingofcourse/guide">Book a private session</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="building">
+  <div class="wrap">
+    <h2>What I'm building</h2>
+    <div class="ventures">
+      <article class="venture">
+        <h3>living of course</h3>
+        <em>What if the moments you've been overlooking are the very ones changing everything?</em>
+        <p>A space dedicated to exploring the relationship between awareness, perspective, and the reality we experience.</p>
+        <p>Home to my book, <em style="display:inline;font:inherit;font-style:italic;color:inherit">OF COURSE: the micro moments that ripple reality</em>, the Ripple Method, and Daily Ripples, a privacy-first reflection app designed to help you recognize the moments shaping your life. Daily Ripples beta coming March 2027.</p>
+        <p><a class="more" href="https://www.livingofcourse.com">Explore living of course</a> &nbsp;·&nbsp; <a class="more" href="https://www.amazon.com/dp/B0HF627LGH">Get the book</a></p>
+      </article>
+      <article class="venture">
+        <h3>Fuck Yes Celebrations</h3>
+        <em>Because some moments deserve a really good tequila.</em>
+        <p>The weddings and celebrations division of FY Spirits, bringing together premium tequila, personalized experiences, and a little unconventional thinking.</p>
+        <p>From private tastings and bartending experiences to custom glassware and thoughtfully curated celebration details, we're creating more ways to celebrate the moments worth saying fuck yes to.</p>
+        <p><a class="more" href="https://fuckyescelebrations.com">Explore Fuck Yes Celebrations</a></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="beliefs">
+  <div class="wrap">
+    <h2>A few things I believe</h2>
+    <ul>
+      <li>Curiosity opens doors that certainty tends to close.</li>
+      <li>The best systems leave more room for being human.</li>
+      <li>You can be deeply intuitive and incredibly analytical.</li>
+      <li>Reinvention doesn't have an expiration date.</li>
+      <li>There's almost always another way to do something.</li>
+      <li>The smallest moments can create the biggest ripples.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Let's connect.</h2>
+    <p>Have an idea? A business challenge? Something you've been dreaming about but haven't quite figured out how to bring to life? I love a good <em>what if.</em></p>
+    <p><a class="mail" href="mailto:hello@corynnealexandra.com">hello@corynnealexandra.com</a></p>
+    <p>Based in Colorado. Working with people everywhere.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span>© 2026 Corynne Alexandra</span><span>corynnealexandra.com</span></div>
+</footer>
+</body>
+</html>
