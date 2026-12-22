@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Corynne Alexandra</title>
-<meta name="claude:search" content="A warm, editorial personal website prototype for an entrepreneur, author and technology strategist. A portrait made of binary code decodes into her real photograph as you scroll. Warm black and white plus earthy palettes (sage, olive, walnut, stone) to compare, film grain, handwritten notes, a chaos to calm slider, an accordion of services, an exploded view of an AI operations system and a book section with a rippling field of ones and zeros.">
 <meta name="description" content="Corynne Alexandra: entrepreneur, author, intuitive coach and technology strategist.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
@@ -416,11 +415,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;p
 </head>
 <body>
 <nav class="top" aria-label="Main"><a class="nm" href="#top">Corynne Alexandra</a><ul><li><a href="#about">About</a></li><li><a href="#work">Work with me</a></li><li><a href="#book">The book</a></li><li><a href="#contact">Contact</a></li></ul></nav>
-<div class="pal" role="group" aria-label="Preview the deep blue">
- <button data-p="navy"><i style="background:#1f3557"></i><span>Navy</span></button>
- <button data-p="indigo"><i style="background:#2a3570"></i><span>Indigo</span></button>
- <button data-p="midnight"><i style="background:#15304a"></i><span>Midnight</span></button>
-</div>
+
 
 <header class="hero" id="top"><div class="stick">
  <div class="night" id="night"></div>
@@ -582,9 +577,9 @@ const sm=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t
 const C={};function readC(){const s=getComputedStyle(root);['paper','paper2','ink','dark','accent','glow','sand','blue','blue-l','wood','wood-l','ember','silver','steel'].forEach(k=>C[k]=s.getPropertyValue('--'+k).trim());C.inkRGB=hex(C.ink).join(',');C.paperRGB=hex(C.paper).join(',');C.darkRGB=hex(C.dark).join(',');C.blueRGB=hex(C.blue).join(',');C.blueLRGB=hex(C['blue-l']).join(',');C.woodRGB=hex(C.wood).join(',');C.emberRGB=hex(C.ember).join(',')}
 /* palette switch (preview only) */
 const pbtns=[...document.querySelectorAll('.pal button')];
-function setPal(p){root.dataset.pal=p;pbtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p));readC();try{localStorage.setItem('ca-pal3',p)}catch(e){};dispatchEvent(new Event('palette'))}
+function setPal(p){root.dataset.pal=p;pbtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p));readC();dispatchEvent(new Event('palette'))}
 pbtns.forEach(b=>b.addEventListener('click',()=>setPal(b.dataset.p)));
-let saved='navy';try{saved=localStorage.getItem('ca-pal3')||'navy'}catch(e){};setPal(saved);
+setPal('navy');
 
 /* reveals */
 {const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.18,rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.rv').forEach(el=>io.observe(el))}
