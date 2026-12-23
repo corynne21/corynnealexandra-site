@@ -87,7 +87,7 @@ if (renderer) {
   function size() {
     const w = stage.clientWidth, h = stage.clientHeight;
     renderer.setSize(w, h, false); camera.aspect = w / h;
-    camera.position.z = w < 600 ? 13.5 : 11;
+    camera.position.z = innerWidth < 861 ? 15 : 18;
     camera.updateProjectionMatrix();
   }
   size(); addEventListener('resize', size);
@@ -96,24 +96,33 @@ if (renderer) {
   const sm = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
   const angDiff = (a, b) => { let d = (b - a) % (Math.PI * 2); if (d > Math.PI) d -= Math.PI * 2; if (d < -Math.PI) d += Math.PI * 2; return d; };
   const ease = t => 1 - Math.pow(1 - t, 3);
-  let lastStep = -2, twistStart = -1e9, twistFace = -1, last = performance.now();
+  let picked = -1, playStart = -1, lastStep = -2, twistStart = -1e9, twistFace = -1, last = performance.now();
   const qa = new THREE.Quaternion(), axis = new THREE.Vector3(), tmp = new THREE.Vector3(), colTmp = new THREE.Color(), black = new THREE.Color(0);
 
+  items.forEach((li, i) => { li.tabIndex = 0; const pick = () => { picked = picked === i ? -1 : i; }; li.addEventListener('click', pick); li.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } }); });
   function frame(now) {
     requestAnimationFrame(frame);
     if (!run) return;
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     const r = sec.getBoundingClientRect();
-    const p = Math.max(0, Math.min(1, -r.top / (r.height - innerHeight)));
+    // plays on its own once the cube is fully in frame (section pinned); resets when scrolled back above
+    if (r.top <= 4 && playStart < 0) playStart = now;
+    if (r.top > innerHeight * 0.4) { playStart = -1; picked = -1; }
+    const p = playStart < 0 ? 0 : Math.min(0.7, (now - playStart) / 1000 / 4.2 * 0.7);
     const assemble = reduced ? 1 : sm(0.0, 0.08, p);
-    const step = Math.max(-1, Math.min(5, Math.floor((p - 0.04) / 0.12)));
-    const finale = p > 0.8;
-    items.forEach((li, i) => { li.classList.toggle('on', i === step); li.classList.toggle('done', i < step); });
+    const step = Math.max(-1, Math.min(5, Math.floor((p - 0.02) / 0.09)));
+    const finale = p > 0.6;
+    // the list is separate from the build: items light only when clicked
+    items.forEach((li, i) => { li.classList.toggle('on', i === picked); });
     if (step !== lastStep) { if (step > lastStep && step >= 0) { twistFace = step; twistStart = now; } lastStep = step; }
 
     // the cube keeps spinning; drag to turn it yourself
     idle += dt;
-    if (!dragging) {
+    if (!dragging && picked >= 0 && finale) {
+      // turn to the clicked item's side and hold there
+      const F = FACES[picked]; vy = 0;
+      yaw += angDiff(yaw, F.yaw) * Math.min(1, dt * 6); pitch += (F.pitch - pitch) * Math.min(1, dt * 6);
+    } else if (!dragging) {
       vy *= 0.93; yaw += vy + (reduced ? 0 : dt * 0.42);
       if (idle > 2.5) pitch += ((0.4 + 0.5 * Math.sin(now / 2600)) - pitch) * 0.02;
     }
@@ -121,7 +130,7 @@ if (renderer) {
 
     // pieces fly in, one side's worth per step
     cubies.forEach(c => {
-      const s0 = 0.04 + c.grp * 0.12 + c.jit * 0.03;
+      const s0 = 0.02 + c.grp * 0.09 + c.jit * 0.02;
       const a = reduced ? (c.grp <= step || finale ? 1 : 0) : sm(s0 - 0.03, s0 + 0.06, p);
       const far = 1 - a;
       c.g.position.copy(c.base).multiplyScalar(1 + far * 2.2).addScaledVector(c.scat, far * 3.2);
@@ -136,12 +145,12 @@ if (renderer) {
       colTmp.copy(faceCols[solved ? st.face : st.scr]);
       if (!solved) colTmp.multiplyScalar(0.72);
       st.mat.color.lerp(colTmp, 0.12);
-      const on = st.face === step && !finale;
+      const on = finale ? (picked >= 0 && st.face === picked) : st.face === step;
       st.mat.emissive.copy(on ? faceCols[st.face] : black);
       st.mat.emissiveIntensity = on ? 0.22 + 0.1 * Math.sin(now / 260) : 0;
     });
 
-    if (step >= 0) { const t = finale ? 'All six, together.' : NAMES[step]; if (now3b.textContent !== t) now3b.textContent = t; now3.classList.add('on'); }
+    if (step >= 0) { const t = finale ? (picked >= 0 ? NAMES[picked] : 'All six, together.') : NAMES[step]; if (now3b.textContent !== t) now3b.textContent = t; now3.classList.add('on'); }
     else now3.classList.remove('on');
     lb.style.opacity = 0;
 
